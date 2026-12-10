@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ironforge": {
+      "command": ".venv/bin/python",
+      "args": ["server_mcp.py"]
+    }
+  }
+}

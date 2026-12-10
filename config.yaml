@@ -1,0 +1,41 @@
+# Configurazione di Ironforge. I livelli NON stanno qui: sono in dati/livelli.json
+# (così Claude può aggiornarli durante la conversazione).
+
+# Da dove costruire il "prezzo Nasdaq-100" di riferimento:
+#   qqq  -> QQQ (tempo reale su Yahoo, anche pre/after-market) convertito in punti NDX. Consigliato.
+#   ndx  -> indice ^NDX (tempo reale, ma solo 15:30-22:00 italiane)
+#   nq   -> futures NQ=F (quasi 24 ore, ma su Yahoo arriva con ~10 minuti di ritardo)
+sorgente: qqq
+
+# Ticker di contesto mostrati da Claude
+contesto:
+  "^VIX": "VIX"
+  "^TNX": "Rendimento 10 anni USA (%)"
+  "NVDA": "Nvidia"
+  "BZ=F": "Petrolio Brent"
+  "EURUSD=X": "Cambio EUR/USD"
+
+# Monitor dei segnali
+monitor:
+  ogni_secondi: 60          # ogni quanto controllare
+  timeframe: 5min           # candele su cui cercare i segnali
+  orario: ["08:00", "22:30"] # fascia oraria italiana in cui inviare notifiche
+  giorni: [0, 1, 2, 3, 4]   # 0 = lunedì
+  tolleranza_punti: 15      # margine per "tocco e respinta" di un livello
+  volume_spike: 2.5         # volume > N volte la media delle ultime 20 candele
+  candela_grande_atr: 2.0   # candela con escursione > N volte l'ATR
+
+# Commento automatico ai segnali (facoltativo):
+#   nessuno -> solo il segnale grezzo
+#   claude  -> `claude -p` col tuo abbonamento (consuma i limiti Pro)
+#   locale  -> modello locale con API compatibile OpenAI (koboldcpp, LM Studio, Ollama)
+commento:
+  modo: nessuno
+  max_per_ora: 4
+  claude_modello: haiku
+  locale_url: http://localhost:5001/v1/chat/completions
+  locale_modello: locale
+
+# Turbo predefiniti: valore del certificato = (indice - strike) * multiplo / EURUSD
+turbo:
+  multiplo: 0.01
